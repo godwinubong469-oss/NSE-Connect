@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSE CONNECT — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#003523',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0E4D36',
+        'light-on-primary-container': '#82BD9F',
+        'light-secondary': '#4D6357',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CDE6D6',
+        'light-on-secondary-container': '#51685B',
+        'light-tertiary': '#4F1E1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6A3331',
+        'light-on-tertiary-container': '#E99D98',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF6',
+        'light-on-background': '#191C1A',
+        'light-surface': '#F8FAF6',
+        'light-surface-dim': '#D8DBD7',
+        'light-surface-bright': '#F8FAF6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F0',
+        'light-surface-container': '#ECEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3DF',
+        'light-on-surface': '#191C1A',
+        'light-surface-variant': '#DCE5DD',
+        'light-on-surface-variant': '#404943',
+        'light-outline': '#707973',
+        'light-outline-variant': '#C0C9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1ED',
+        'light-inverse-primary': '#98D3B5',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'dark-primary': '#98D3B5',
+        'dark-on-primary': '#003825',
+        'dark-primary-container': '#0E4D36',
+        'dark-on-primary-container': '#82BD9F',
+        'dark-secondary': '#B4CCBD',
+        'dark-on-secondary': '#20352A',
+        'dark-secondary-container': '#3B5045',
+        'dark-on-secondary-container': '#A9C1B3',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#53211F',
+        'dark-tertiary-container': '#6A3331',
+        'dark-on-tertiary-container': '#E99D98',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1A',
+        'dark-surface-container': '#1D201E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323533',
+        'dark-on-surface': '#E1E3DF',
+        'dark-surface-variant': '#404943',
+        'dark-on-surface-variant': '#C0C9C1',
+        'dark-outline': '#8A938C',
+        'dark-outline-variant': '#404943',
+        'dark-inverse-surface': '#E1E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#2F6950',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[884px] flex flex-col items-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div id="welcomeBanner" class="max-w-md mx-auto px-4 pt-3 text-sm" style="display:none"><a href="register.html" class="text-green-900 underline">Create your NSE CONNECT account</a></div>
+  <script>if(!localStorage.getItem('nseConnectProfile'))document.getElementById('welcomeBanner').style.display='block';</script>
+
+
+  <div class="w-full max-w-md min-h-[884px] flex flex-col bg-light-surface relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary text-light-on-primary" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <span class="font-headline text-title-lg text-light-primary tracking-tight" data-design-text-token="title-lg">NSE CONNECT</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="low-data.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-label-md" aria-hidden="true">data_saver_on</span>
+          <span data-design-text-token="label-sm">Low Data</span>
+        </a>
+        <a href="profile.html" aria-label="Chidi Nwosu Profile" class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg pt-gutter-xl flex flex-col gap-section">
+      <!-- Welcome & Hero -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Welcome back, Chidi Nwosu · Civil Eng.</p>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">42 Live</span>
+          </span>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Connect. Learn. Engineer.
+        </h1>
+
+        <!-- Primary CTA Card -->
+        <div class="bg-light-primary rounded-lg p-gutter-lg text-light-on-primary flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">LIVE TECHNICAL FORUM</span>
+              <h2 class="font-headline text-headline-sm text-light-on-primary text-balance" data-design-text-token="headline-sm">
+                330kV Grid Stability &amp; Inverter Resources
+              </h2>
+              <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">
+                Hosted by Engr. Amaka Okafor, MNSE · Power Division
+              </p>
+            </div>
+          </div>
+
+          <a href="voice-room.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spatial_audio_off</span>
+            <span data-design-text-token="label-lg">Join Young Engineers Room</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Quick Access: Quizzes & Leaderboard -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Quick Access</h2>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <a href="quiz.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">quiz</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Daily Quiz</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">COREN &amp; NSE prep · 10 Qs</p>
+            </div>
+          </a>
+
+          <a href="leaderboard.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">leaderboard</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Leaderboard</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Your rank: #4 · 920 pts</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Upcoming Sessions -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Upcoming Sessions</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">WAT (UTC+1)</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Eurocode 2 Reinforced Concrete Lab</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tomorrow, 18:00 WAT · Civil Division</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">CIVIL</span>
+            </header>
+            <footer class="pt-gutter-xs flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Engr. Adebayo Ogunlesi, FNSE</span>
+              <button type="button" onclick="this.textContent=&#39;Reminder Set&#39;; this.classList.add(&#39;bg-light-primary&#39;,&#39;text-light-on-primary&#39;)" class="px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                Remind Me
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Solar Mini-Grid Sizing Workshop</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sat, 11:00 WAT · Renewable Energy</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">POWER</span>
+            </header>
+            <footer class="pt-gutter-xs flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Engr. Fatima Ibrahim, MNSE</span>
+              <button type="button" onclick="this.textContent=&#39;Reminder Set&#39;; this.classList.add(&#39;bg-light-primary&#39;,&#39;text-light-on-primary&#39;)" class="px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm transition-colors duration-state-change">
+                Remind Me
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Community Activity -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Community Activity</h2>
+
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+          <article class="p-gutter-lg flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHTuUwYH-uoxTkOjoZc1eUjm7guA-aR9IdOOw_d639pdDGKJB8cnvI8kNwyqm15pElpDsEUMUEDKY3244rDwcpp_T45zkhZy62nTXE3U3T65gozzYfvKwE_faNKRJ5ogRw7eD-vp3iMM0TyTWsCBx4RV2hAL-csiCdHyfzZtQxgi_nUa1zj8xSuAAV4l2jJ0hyCGerCOAtggoPCUzVksOfv-G4gCeE8QY3hPljx4AgZL-oBiPEvw" alt="Zainab Musa" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Zainab Musa</strong> shared notes on SCADA telemetry for Nigerian distribution feeders.
+              </p>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">18 mins ago · ABU Zaria Chapter</span>
+            </div>
+          </article>
+
+          <article class="p-gutter-lg flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNWWxArYFCXbqkDRlIEj-0ldm_n1649duonKphmA0Mgx2rZIkQFEPk05xemADh67zndk6ZIPlaB9E6XS-Q5-nAyvI-WSZP5RLELc9csDzj_4KpzKNL4MZT_1kzt4v82KwPHEEAQp-nfohFhA-_W1T4JrCiokNpr60t9YL-1tZ0gvu2qRc6VUUECGmhymoWCStsOwGsa-_DVlGTU6lsGyL7pY4AmPQ3q-OYWHWPXcpYqC9wagQh" alt="Tunde Bakare" class="w-9 h-9 rounded-full object-cover shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                <strong class="font-semibold">Tunde Bakare</strong> scored 960 pts on the Thermodynamics &amp; HVAC Weekly Sprint.
+              </p>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1 hr ago · UNIBEN Chapter</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 flex justify-center bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="w-full max-w-md grid grid-cols-5 items-center py-gutter-sm px-gutter-xs">
+        <a href="index.html" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container/70 flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm font-semibold" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="voice-room.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spatial_audio_off</span>
+          </span>
+          <span class="font-label text-label-sm text-center" data-design-text-token="label-sm">Voice Room</span>
+        </a>
+        <a href="quiz.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">quiz</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Quiz</span>
+        </a>
+        <a href="leaderboard.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Leaderboard</span>
+        </a>
+        <a href="profile.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+          <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+
+</body></html>
