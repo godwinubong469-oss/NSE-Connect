@@ -15,11 +15,9 @@ body{font-family:'Instrument Sans',sans-serif;background:#F8FAF6;color:#191C1A}
 .choice:has(input:checked){border:2px solid #003523;background:#edf5ef}
 </style>
 </head>
-
 <body class="min-h-screen px-4 py-8">
 <main class="max-w-md mx-auto">
 <a href="index.html" class="text-sm text-green-900">← Back to NSE CONNECT</a>
-
 <div class="mt-8 mb-6">
 <p class="text-xs tracking-widest text-green-800 font-semibold">NIGERIAN SOCIETY OF ENGINEERS</p>
 <h1 class="brand text-3xl mt-2">Join NSE CONNECT.</h1>
@@ -27,17 +25,14 @@ body{font-family:'Instrument Sans',sans-serif;background:#F8FAF6;color:#191C1A}
 </div>
 
 <form id="registerForm" class="bg-white rounded-xl border p-5 space-y-4">
-
 <div>
 <label class="block text-sm font-semibold mb-1" for="fullName">Full name</label>
 <input class="field" id="fullName" required placeholder="Enter your full name">
 </div>
-
 <div>
 <label class="block text-sm font-semibold mb-1" for="email">Email address</label>
 <input class="field" id="email" type="email" required placeholder="you@example.com">
 </div>
-
 <div>
 <label class="block text-sm font-semibold mb-1" for="password">Password</label>
 <input class="field" id="password" type="password" minlength="8" required placeholder="At least 8 characters">
@@ -45,13 +40,11 @@ body{font-family:'Instrument Sans',sans-serif;background:#F8FAF6;color:#191C1A}
 
 <fieldset>
 <legend class="text-sm font-semibold mb-2">I am joining as a…</legend>
-
 <label class="choice block border rounded-lg p-3 mb-2 cursor-pointer">
 <input type="radio" name="category" value="Engineering Student" required>
 <strong>Engineering Student</strong>
 <span class="block text-sm text-gray-600 ml-6">For students in engineering programmes.</span>
 </label>
-
 <label class="choice block border rounded-lg p-3 cursor-pointer">
 <input type="radio" name="category" value="NSE Member">
 <strong>NSE Member</strong>
@@ -64,12 +57,10 @@ body{font-family:'Instrument Sans',sans-serif;background:#F8FAF6;color:#191C1A}
 <label class="block text-sm font-semibold mb-1" for="institution">Institution</label>
 <input class="field" id="institution" placeholder="e.g. Federal University of Technology, Owerri">
 </div>
-
 <div>
 <label class="block text-sm font-semibold mb-1" for="discipline">Engineering discipline</label>
 <input class="field" id="discipline" placeholder="e.g. Polymer Engineering">
 </div>
-
 <div>
 <label class="block text-sm font-semibold mb-1" for="level">Current level</label>
 <select class="field" id="level">
@@ -90,86 +81,72 @@ body{font-family:'Instrument Sans',sans-serif;background:#F8FAF6;color:#191C1A}
 </div>
 
 <p id="message" class="text-sm" role="status"></p>
-
-<button class="primary text-white w-full rounded-lg py-3 font-semibold" type="submit">
-Create account
-</button>
-
+<button class="primary text-white w-full rounded-lg py-3 font-semibold" type="submit">Create account</button>
 <p class="text-xs text-gray-500">Your account will be registered securely through Supabase.</p>
-
 </form>
 </main>
+
+<script>
+const radios = document.querySelectorAll('input[name="category"]');
+
+radios.forEach(radio => {
+radio.addEventListener('change', () => {
+const selected = document.querySelector('input[name="category"]:checked')?.value;
+document.getElementById('studentFields').classList.toggle('hidden', selected !== 'Engineering Student');
+document.getElementById('memberFields').classList.toggle('hidden', selected !== 'NSE Member');
+});
+});
+</script>
 
 <script type="module">
 import { supabase } from './supabase.js';
 
-const radios = [...document.querySelectorAll('input[name="category"]')];
 const form = document.getElementById('registerForm');
 const message = document.getElementById('message');
 const button = form.querySelector('button[type="submit"]');
 
-function update() {
-  const category = radios.find(r => r.checked)?.value;
-
-  document.getElementById('studentFields').classList.toggle(
-    'hidden', category !== 'Engineering Student'
-  );
-
-  document.getElementById('memberFields').classList.toggle(
-    'hidden', category !== 'NSE Member'
-  );
-}
-
-radios.forEach(r => r.addEventListener('change', update));
-
 form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+e.preventDefault();
 
-  const category = radios.find(r => r.checked)?.value;
-  if (!category) return;
+const category = document.querySelector('input[name="category"]:checked')?.value;
+if (!category) return;
 
-  const fullName = document.getElementById('fullName').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
+button.disabled = true;
+button.textContent = 'Creating account...';
+message.textContent = '';
 
-  button.disabled = true;
-  button.textContent = 'Creating account...';
-  message.textContent = '';
+try {
+const { data, error } = await supabase.auth.signUp({
+email: document.getElementById('email').value.trim(),
+password: document.getElementById('password').value,
+options: {
+data: {
+full_name: document.getElementById('fullName').value.trim(),
+category,
+institution: document.getElementById('institution').value.trim(),
+discipline: document.getElementById('discipline').value.trim(),
+level: document.getElementById('level').value,
+nse_member_id: document.getElementById('membership').value.trim()
+}
+}
+});
 
-  try {
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: {
-          full_name: fullName,
-          category,
-          institution: document.getElementById('institution').value.trim(),
-          discipline: document.getElementById('discipline').value.trim(),
-          level: document.getElementById('level').value,
-          nse_member_id: document.getElementById('membership').value.trim()
-        }
-      }
-    });
+if (error) throw error;
 
-    if (error) throw error;
+message.textContent = data.session
+? 'Account created successfully! Redirecting...'
+: 'Account created! Check your email for confirmation.';
 
-    if (data.session) {
-      message.textContent = 'Account created successfully! Redirecting...';
-      setTimeout(() => location.href = 'index.html', 1500);
-    } else {
-      message.textContent = 'Account created! Check your email for the confirmation link.';
-    }
+if (data.session) setTimeout(() => location.href = 'index.html', 1500);
 
-  } catch (error) {
-    message.textContent = error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Create account';
-  }
+} catch (error) {
+message.textContent = error.message;
+} finally {
+button.disabled = false;
+button.textContent = 'Create account';
+}
 });
 </script>
-
 </body>
 </html>
 
