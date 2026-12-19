@@ -199,13 +199,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center gap-gutter-lg">
         <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Chidi Nwosu" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
         <div class="flex flex-col gap-gutter-xs">
-          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Chidi Nwosu</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
-            B.Eng. Civil Engineering · UNILAG &#39;25
-          </p>
-          <span class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">
-            NSE-GM-4821
-          </span>
+          <h1 id="profileName" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Loading profile…</h1>
+          <p id="profileSummary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Loading account details…</p>
+          <span id="profileMemberId" class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">NSE CONNECT</span>
         </div>
       </section>
 
@@ -214,8 +210,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">ENGINEERING DISCIPLINE</span>
         <div class="flex items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Civil &amp; Structural Engineering</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lagos Branch · Graduate Member Track</p>
+            <h2 id="profileDiscipline" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Engineering Discipline</h2>
+            <p id="profileInstitution" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Institution / Membership</p>
           </div>
           <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">architecture</span>
         </div>
@@ -310,4 +306,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
+<script type="module">
+  import { supabase } from './supabase.js';
+
+  async function loadProfile() {
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !session) {
+      document.getElementById('profileName').textContent = 'No active session';
+      document.getElementById('profileSummary').textContent = 'Please register or sign in to view your profile.';
+      document.getElementById('profileMemberId').textContent = 'Not signed in';
+      document.getElementById('profileDiscipline').textContent = 'Engineering Discipline';
+      document.getElementById('profileInstitution').textContent = 'Your account details will appear here.';
+      return;
+    }
+
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('full_name, institution, discipline, current_level, account_type, nse_member_id, avatar_url')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Could not load profile:', error.message);
+      document.getElementById('profileName').textContent = 'Unable to load profile';
+      document.getElementById('profileSummary').textContent = 'Please refresh and try again.';
+      return;
+    }
+
+    const meta = session.user.user_metadata || {};
+    const name = profile?.full_name || meta.full_name || session.user.email || 'NSE CONNECT Member';
+    const institution = profile?.institution || meta.institution || 'Institution not provided';
+    const discipline = profile?.discipline || meta.discipline || 'Engineering';
+    const level = profile?.current_level || meta.level || '';
+    const accountType = profile?.account_type || meta.category || 'Member';
+    const memberId = profile?.nse_member_id || meta.nse_member_id || accountType;
+
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileSummary').textContent =
+      [discipline, institution, level].filter(Boolean).join(' · ');
+    document.getElementById('profileMemberId').textContent = memberId;
+    document.getElementById('profileDiscipline').textContent = discipline;
+    document.getElementById('profileInstitution').textContent =
+      [institution, level || accountType].filter(Boolean).join(' · ');
+
+    if (profile?.avatar_url) {
+      document.querySelectorAll('img[alt="Chidi Nwosu"]').forEach(img => {
+        img.src = profile.avatar_url;
+        img.alt = name;
+      });
+    }
+  }
+
+  loadProfile();
+</script>
 </body></html>
