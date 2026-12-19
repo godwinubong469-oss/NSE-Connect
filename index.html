@@ -367,5 +367,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
-
+<script type="module">
+  import { supabase } from './supabase.js';
+  window.supabase = supabase;
+</script>
 </body></html>
