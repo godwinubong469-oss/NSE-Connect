@@ -187,8 +187,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-label-md" aria-hidden="true">data_saver_on</span>
           <span data-design-text-token="label-sm">Low Data</span>
         </a>
-        <a href="profile.html" aria-label="Chidi Nwosu Profile" class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border-2 border-light-primary">
+        <a href="profile.html" aria-label="Member Profile" class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Member profile photo" class="w-8 h-8 rounded-full object-cover border-2 border-light-primary">
         </a>
       </div>
     </header>
@@ -197,7 +197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 px-gutter-lg pt-gutter-xl flex flex-col gap-section">
       <!-- Student Profile Header Card -->
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center gap-gutter-lg">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Chidi Nwosu" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Member profile photo" class="w-16 h-16 rounded-full object-cover border border-light-outline-variant shrink-0">
         <div class="flex flex-col gap-gutter-xs">
           <h1 id="profileName" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Loading profile…</h1>
           <p id="profileSummary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Loading account details…</p>
@@ -349,12 +349,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('profileInstitution').textContent =
       [institution, level || accountType].filter(Boolean).join(' · ');
 
-    if (profile?.avatar_url) {
-      document.querySelectorAll('img[alt="Chidi Nwosu"]').forEach(img => {
-        img.src = profile.avatar_url;
-        img.alt = name;
-      });
-    }
+    document.querySelectorAll('img[alt="Member profile photo"]').forEach(img => {
+      if (profile?.avatar_url) img.src = profile.avatar_url;
+      img.alt = name + ' profile photo';
+    });
   }
 
   loadProfile();
