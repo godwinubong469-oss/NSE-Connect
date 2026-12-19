@@ -190,8 +190,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-label-md" aria-hidden="true">data_saver_on</span>
           <span data-design-text-token="label-sm">Low Data</span>
         </a>
-        <a href="profile.html" aria-label="Chidi Nwosu Profile" class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" alt="Chidi Nwosu" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+        <a href="profile.html" id="homeProfileLink" aria-label="Profile" class="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6DdYQ2UiwWho0lirpTJTUGBPD2nPmA_f6EZDYJzZArswvmjLJGjBEbisuKIpUi9M3BeKFZ0HqRuG4eB7iuqIWjgu6VlWfcvNnypjDzrsJePaoxm0Zd03ZFbEaoNf0-XxKGus2zboEstp3Bl74bVPDvu0fkW5BB-gUkIeXLTjkXi0iNW_Jzfjw_SuTLn_zFmS6G7EeE32SFw8K5rScVg_pE13Gl1va9g8z_xy2jHKCae25Q1eA" id="homeAvatar" alt="Profile" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
         </a>
       </div>
     </header>
@@ -201,7 +201,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Welcome & Hero -->
       <section class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Welcome back, Chidi Nwosu · Civil Eng.</p>
+          <p id="homeWelcome" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Welcome back</p>
           <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm">
             <span class="w-2 h-2 rounded-full bg-light-success" aria-hidden="true"></span>
             <span data-design-text-token="label-sm">42 Live</span>
@@ -369,6 +369,44 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 <script type="module">
   import { supabase } from './supabase.js';
-  window.supabase = supabase;
+
+  const welcome = document.getElementById('homeWelcome');
+  const profileLink = document.getElementById('homeProfileLink');
+  const avatar = document.getElementById('homeAvatar');
+
+  async function loadHomeProfile() {
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !session) {
+      const banner = document.getElementById('welcomeBanner');
+      if (banner) banner.style.display = 'block';
+      if (welcome) welcome.textContent = 'Welcome to NSE CONNECT';
+      return;
+    }
+
+    const { data: profile, error } = await supabase
+      .from('profiles')
+      .select('full_name, institution, discipline, current_level, account_type, nse_member_id, avatar_url')
+      .eq('id', session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Could not load profile:', error.message);
+      return;
+    }
+
+    const name = profile?.full_name || session.user.user_metadata?.full_name || session.user.email;
+    const discipline = profile?.discipline || 'Engineering';
+    const shortDiscipline = discipline.length > 18 ? discipline.slice(0, 18) + '…' : discipline;
+    if (welcome) welcome.textContent = 'Welcome back, ' + name + ' · ' + shortDiscipline;
+    if (profileLink) profileLink.setAttribute('aria-label', name + ' Profile');
+    if (avatar) {
+      avatar.alt = name;
+      if (profile?.avatar_url) avatar.src = profile.avatar_url;
+    }
+    const banner = document.getElementById('welcomeBanner');
+    if (banner) banner.style.display = 'none';
+  }
+
+  loadHomeProfile();
 </script>
 </body></html>
